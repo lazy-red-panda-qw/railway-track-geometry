@@ -1,0 +1,119 @@
+/* Separate presentation layer for the offline yard collection. */
+.langPick {display:flex;border:1px solid #d6dbdc;border-radius:8px;padding:2px;gap:1px;background:#f8f9f7}
+.header-actions .langPick button{height:26px;min-width:32px;font:600 12px "Segoe UI","Microsoft YaHei",sans-serif;color:#636f76;padding:0 6px;border-radius:5px}
+.langPick button[aria-pressed=true]{color:white;background:#30414b}
+#yardStage{position:relative;min-width:0;overflow:hidden;background:#162530;color:#fafbf9;isolation:isolate}
+#yardCanvas{position:absolute;inset:0;cursor:grab;touch-action:none}
+#yardCanvas:active{cursor:grabbing}
+#yardList,#yardRoutes{display:grid;gap:8px}
+#yardList button,#yardRoutes button,#cycle,#copyYard{
+  display:flex;justify-content:space-between;align-items:center;
+  background:#fff;border:1px solid #dce1e0;border-radius:9px;
+  padding:11px 12px;text-align:left;white-space:normal
+}
+#yardList button:hover,#yardRoutes button:hover,#cycle:hover{border-color:#f38255}
+#yardList button[aria-pressed=true],#yardRoutes button[aria-pressed=true],#cycle[aria-pressed=true]{
+  background:#fff0e7;border-color:#ed6933;color:#b9471b
+}
+#yardList b{font-size:14px}
+#yardList small{display:block;color:#68787f;margin-top:5px;font-size:11px}
+#yardList svg{width:40%;height:44px;color:#71828a}
+#yardList [aria-pressed=true] svg{color:#df581d}
+#yardRoutes button{gap:10px;font-size:13px;border-radius:7px;padding:10px}
+#yardRoutes b{flex:1;font-weight:500}
+#yardRoutes i,#yardRoutes span{font:12px var(--mono);color:#6a7d85}
+#yardRoutes [aria-pressed=true] i,#yardRoutes [aria-pressed=true] span{color:#c9501c}
+#cycle,#copyYard{font-size:13px;font-weight:600;width:100%;justify-content:center}
+#cycle{margin-top:13px}
+#copyYard{padding:13px;background:#26363e;color:white;margin:16px 0 22px;gap:12px}
+#copyYard:hover{background:#3b505a}
+.yardHeader{position:absolute;top:clamp(20px,4vh,50px);left:clamp(22px,3vw,48px);pointer-events:none;text-shadow:0 1px 6px #0c1e29}
+#yardRole{color:#ffa16e;font:600 12px var(--mono),"Microsoft YaHei";letter-spacing:.11em;text-transform:uppercase;white-space:pre}
+#yardName{font-size:clamp(28px,2.65vw,40px);letter-spacing:-.02em;margin:6px 0 10px}
+#yardStats{font:13px var(--mono),"Microsoft YaHei";color:#bcd1db;white-space:pre}
+#yardZoom{position:absolute;top:28px;right:26px;display:flex;gap:5px;align-items:center;padding:4px;border-radius:8px;border:1px solid #ffffff29;background:#182834dc}
+#yardZoom span{font:12px var(--mono);color:#eef4f6;min-width:42px;text-align:center}
+#yardZoom button{width:30px;height:29px}
+#yardZoom button:hover{background:#ffffff20}
+#spotLabels{position:absolute;inset:0;pointer-events:none}
+#spotLabels button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;
+  background:#122330ee;color:#c5dbe7;border:1px solid #7794a86b;padding:6px 11px;
+  font-size:12px;line-height:1.3;white-space:pre;border-radius:6px}
+#spotLabels button:hover{color:#ffa16e;border-color:#ff9258}
+#yardInfo{position:absolute;left:4%;right:4%;bottom:8%;display:flex;align-items:center;gap:24px;padding:17px 20px;
+  border-radius:12px;border:1px solid #ffffff23;background:#152532ed;box-shadow:0 4px 18px #0d172022;pointer-events:none}
+#tripInfo{min-width:205px;display:grid;grid-template-columns:auto auto;gap:6px 12px;align-items:center;justify-content:start}
+#trackCue{font:12px var(--mono),"Microsoft YaHei";color:#ffac7c;background:#ff86421e;border-radius:4px;padding:3px 7px}
+#tripName{font-size:15px}
+#tripStats{font:12px var(--mono),"Microsoft YaHei";color:#bdd1dc;grid-column:span 2}
+#yardNote{font-size:13px;line-height:1.6;color:#c7d5dd;margin:0;padding:0 0 0 22px;border-left:1px solid #ffffff23}
+#yardScale{font:12px var(--mono)}
+:lang(en) #types button{font-size:11.5px}
+:lang(en) #layers label{font-size:12px}
+:lang(en) #cases button{font-size:11px}
+:lang(en) #summary{font-size:11px}
+:lang(en) #deviceSize{font-size:11px}
+@media(max-height:840px) and (min-width:801px){
+  #yardList button{padding:7px 10px}#yardList svg{height:36px}#yardList,#yardRoutes{gap:5px}
+  #yardRoutes button{padding:7px}#copyYard{margin-top:10px}#yardInfo{padding:12px 16px}
+}
+@media(max-width:1100px){
+  .subtitle{display:none}nav button{padding:7px 12px}.header-actions{gap:7px}
+  #yardInfo{gap:14px}#tripInfo{min-width:140px}#tripName{font-size:13px}#yardNote{font-size:12px;padding-left:13px}
+}
+@media(max-width:900px){
+  header{gap:7px;padding:0 12px}nav button{padding:7px 10px;font-size:12px}
+  .quiet span{display:none}.brand{font-size:22px}#yardZoom{top:16px;right:15px}
+}
+@media(max-width:800px){
+  #yardStage{order:-1;height:clamp(410px,57svh,560px);flex-shrink:0;position:sticky;top:0;z-index:3}
+  .yardHeader{top:19px;left:16px}#yardName{font-size:23px;margin:6px 0}#yardRole{font-size:10px}
+  #yardStats{font-size:11px}
+  #yardInfo{bottom:36px;left:12px;right:12px;gap:7px;padding:9px 12px;display:block}
+  #yardNote{border:none;padding:0;margin:5px 0 0;font-size:11px;line-height:1.45}
+  #tripInfo{display:flex;flex-wrap:wrap;gap:6px}#tripStats{margin-left:auto;font-size:11px}
+  #yardList{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #yardList button{padding:7px;flex-direction:column-reverse;gap:4px;text-align:center}
+  #yardList small{display:none}#yardList b{font-size:12px}#yardList svg{width:90%;height:30px}
+  #yardRoutes{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #yardRoutes button{gap:6px;padding:8px}#yardRoutes i{display:none}
+  #yards section{padding:14px 0}#yards .section-name{margin-bottom:9px}
+}
+@media(max-width:720px){
+  header{height:94px;align-items:flex-start;padding:10px 14px 0}
+  .brand{font-size:21px;gap:8px}.brand svg{height:31px}
+  nav{left:14px;right:14px;transform:none;top:49px}
+  nav button{flex:1;padding:5px 6px}
+  #menu{top:38px}.header-actions{gap:6px}
+  #spotLabels button{font-size:10px;padding:4px 6px}
+  #yardZoom button{width:21px;height:22px}#yardZoom span{min-width:31px;font-size:11px}
+  #yardHint{font-size:10px}#yardZoom{top:12px;right:10px}
+  :lang(en) #types button{font-size:10px}
+  :lang(en) #metrics{gap:7px;flex-wrap:wrap;max-width:95vw}
+  :lang(en) #metrics span{font-size:10px}
+  :lang(en) h1{font-size:19px}
+}
+@media(max-width:480px){
+  #yardRoutes button{font-size:11px}#yardRoutes span{font-size:10px}
+  #yardList b{font-size:11px}#yards aside{padding:0 12px}
+  #yardHint{max-width:70%}:lang(en) #types button{font-size:10px}
+  :lang(en) #types button{white-space:normal;line-height:1.15}
+  :lang(en) #yardInfo{bottom:41px}
+  :lang(en) #deviceType{max-width:96px}
+}
+@media(max-width:370px){.brand{font-size:18px}.header-actions{gap:2px}#export{padding:0 6px}#tripName{font-size:12px}#yardList button{padding:6px 2px}}
+@media(min-width:801px) and (max-width:1330px){
+  :lang(en) #yardList svg{width:32%}
+  :lang(en) #yardList b{font-size:13px}
+}
+@media(max-width:460px){
+  #yardRole{font-size:9px;letter-spacing:.02em;white-space:normal;line-height:1.1;max-width:calc(100vw - 158px);min-height:18px}
+  #yardStats{white-space:normal;letter-spacing:.2px}
+  #yardName{margin:4px 0}
+  :lang(en) #yardName{font-size:19px}
+  :lang(en) #yardList b{font-size:11px}
+  :lang(en) #yardList small{display:none}
+  #yardZoom{gap:2px}
+  :lang(en) #hint{max-width:68%;line-height:1.25}
+  #notice{width:max-content;max-width:90vw}
+}

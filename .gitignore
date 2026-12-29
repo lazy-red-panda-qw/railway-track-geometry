@@ -1,0 +1,11 @@
+node_modules/
+*.tsbuildinfo
+/release-prep/
+/coverage/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+/dist/
+/index.html

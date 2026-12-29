@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railform · 道岔几何实验室</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#ed5b28"/><path d="M10 29V7m7 22V7m0 19C17 14 28 18 28 7M10 26C10 12 21 13 21 7" stroke="white" stroke-width="2.35" stroke-linecap="round"/></svg>Railform</div>
+  <span class="subtitle">道岔几何实验室</span>
+  <nav><button id="presetTab" aria-pressed="true">标准样板</button><button id="yardTab" aria-pressed="false">站场示例</button><button id="drawTab" aria-pressed="false">自由绘制</button></nav>
+  <div class="header-actions">
+    <div class="langPick"><button id="lang-zh" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button><button id="lang-en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+    <button id="reset" title="恢复默认参数" class="quiet"><i data-symbol="reset"></i><span>重置</span></button>
+    <button id="export" class="solid" aria-expanded="false"><i data-symbol="download"></i>导出<i data-symbol="down"></i></button>
+    <div id="menu" hidden><button id="png">当前视图 · PNG</button><button id="svgView">当前视图 · SVG</button><button id="svgFull">完整图纸 · SVG</button><button id="json">几何数据 · JSON</button></div>
+  </div>
+</header>
+<main id="preset">
+<aside>
+  <section>
+    <div class="section-name">道岔类型<span id="count">10 种</span></div>
+    <div id="types"></div>
+  </section>
+  <section class="settings">
+    <div class="section-name">几何参数</div>
+    <div class="param">
+      <label for="gauge">轨距</label>
+      <div class="value"><input type="number" id="gaugeValue" aria-label="轨距数值" min="900" max="1700" step="1"> mm</div>
+    </div>
+    <input class="slider" id="gauge" type="range" min="900" max="1700" step="1">
+    <div class="presets" id="gauges"></div>
+    <div class="param">
+      <label for="angle">辙叉角</label>
+      <div class="value"><input type="number" id="angleValue" aria-label="辙叉角数值" min="3.5" max="10" step="0.01"> °</div>
+    </div>
+    <input class="slider" id="angle" type="range" min="3.5" max="10" step="0.01">
+    <div class="presets" id="numbers"></div>
+  </section>
+  <section class="layers">
+    <div class="section-name">显示图层</div>
+    <div id="layers"></div>
+  </section>
+</aside>
+<div id="board">
+  <div id="stage">
+    <canvas id="plan" aria-label="道岔俯视图，可拖动并用滚轮缩放"></canvas>
+    <div class="headline"><div id="english"></div><h1 id="title"></h1><div id="metrics"></div>
+      <div id="routeStatus"><span id="checkSummary" role="status"></span><button id="checkFocus" hidden></button></div>
+    </div>
+    <div id="tools">
+      <button data-view="minus" aria-label="缩小" title="缩小"><i data-symbol="minus"></i></button>
+      <span id="zoom"></span>
+      <button data-view="plus" aria-label="放大" title="放大"><i data-symbol="plus"></i></button>
+      <button data-view="fit" aria-label="恢复全景" title="恢复全景 · 双击画布"><i data-symbol="fit"></i></button>
+    </div>
+    <div id="ports"></div>
+    <div id="routes">
+      <label id="throwPanel" hidden>心轨行程<input id="throw" type="range" min="0" max="100" step="1" aria-label="心轨行程，从 A 到 C 切换至 B 到 D"><output id="throwValue"></output></label>
+      <div id="paths"></div>
+      <button id="auto" aria-pressed="false"></button>
+    </div>
+    <div class="foot"><span id="hint"><i data-symbol="mouse"></i>滚轮缩放　拖动平移　双击复位</span><span id="ruler"></span></div>
+  </div>
+  <div id="details" aria-label="点击局部放大"></div>
+</div>
+</main>
+<main id="editor" hidden>
+  <aside>
+    <section class="pencil">
+      <div class="section-name">绘制工具<button id="blank">＋ 新建空白</button></div>
+      <button id="editTool" aria-pressed="false" title="编辑节点 · E"><svg aria-hidden="true" width="21" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 16Q6 1 21 4M3 16L7 3H21" stroke-dasharray="2 2"/><path d="M3 16Q6 1 21 4"/><circle cx="3" cy="16" r="2" fill="white"/><circle cx="21" cy="4" r="2" fill="white"/><rect x="5" y="1" width="4" height="4" fill="white"/></svg>编辑节点<kbd>E</kbd></button>
+      <div id="pens"></div>
+      <p id="instruction"></p>
+      <div id="key" hidden><span>端点</span><span>道岔 / 交叉</span><span>控制点</span></div>
+      <div class="options">
+        <label><input id="adsorb" type="checkbox" checked>自动吸附</label>
+        <label><input id="axes" type="checkbox" checked>中心线</label>
+        <label><input id="tiesOn" type="checkbox" checked>轨枕</label>
+        <label><input id="marksOn" type="checkbox" checked>编号</label>
+      </div>
+      <div class="param"><label for="width">轨距</label><div class="value"><input type="number" id="width" value="1435" min="900" max="1700" step="1">mm</div></div>
+    </section>
+    <section id="tandemSection">
+      <div class="section-name"><span>复合道岔</span><span class="edition">0.5.1</span></div>
+      <div id="tandemCases">
+        <button><b>9 m</b><span>共用辙叉</span></button>
+        <button><b>16 m</b><span>尖轨干涉</span></button>
+        <button><b>24 m</b><span>独立单开</span></button>
+      </div>
+      <div id="passage" hidden>
+        <b id="pairStatus"></b>
+        <div id="passageRoutes"></div>
+        <div id="passageSpots"></div>
+        <p id="passageHint"></p>
+      </div>
+    </section>
+    <section id="diagnosticSection">
+      <div class="section-name"><span class="diagTitle">几何诊断</span><b id="issueCount">0</b><label><input type="checkbox" id="showIssues" checked>标记</label></div>
+      <div id="issues" role="status" hidden></div>
+      <button id="tryIssues">打开诊断示例</button>
+    </section>
+    <section>
+      <div class="section-name">试验场景<button id="loadDrawing">导入 JSON</button><input type="file" id="openFile" accept=".json" hidden></div>
+      <div id="cases"></div>
+    </section>
+    <section class="inventory">
+      <div class="section-name">识别结果<span id="summary"></span></div>
+      <div id="results"></div>
+      <p class="small">点列表定位，点图上编号切换进路。绘制内容可导出 JSON，下次导入继续编辑。</p>
+    </section>
+  </aside>
+  <div class="studio">
+    <canvas id="drawing" aria-label="中心线自由绘图区域"></canvas>
+    <canvas id="overlay" aria-label="中心线绘图和吸附提示"></canvas>
+    <div id="empty"><b>从一条中心线开始</b>点击两端或拖出直线。再从线上拉出一条支线。</div>
+    <div id="issuePins" hidden></div>
+    <div id="editTip" hidden></div>
+    <div id="history"><button id="undo" title="撤销 Ctrl+Z" aria-label="撤销"></button><button id="redo" title="重做 Ctrl+Y" aria-label="重做"></button></div>
+    <div id="lens"><button id="out" title="缩小">−</button><span id="scale"></span><button id="in" title="放大">+</button><button id="home" title="查看全图" aria-label="查看全图"></button></div>
+    <div id="chosen" hidden>
+      <div class="deviceInfo"><b id="deviceName"></b><span id="deviceSize"></span>
+        <select id="deviceType" aria-label="交叉形式" hidden></select>
+      </div>
+      <div id="routesDraw"></div>
+    </div>
+    <div class="foot"><span id="coords"></span><span id="bar"></span></div>
+  </div>
+</main>
+<main id="yards" hidden>
+  <aside>
+    <section>
+      <div class="section-name">站场图集<span>03</span></div>
+      <div id="yardList"></div>
+    </section>
+    <section>
+      <div class="section-name">示例进路<span id="pathCount"></span></div>
+      <div id="yardRoutes"></div>
+      <button id="cycle"></button>
+    </section>
+    <button id="copyYard">转入自由绘制<i data-symbol="arrow"></i></button>
+  </aside>
+  <div id="yardStage">
+    <canvas id="yardCanvas" aria-label="站场俯视图"></canvas>
+    <div class="yardHeader">
+      <div id="yardRole"></div>
+      <h1 id="yardName"></h1>
+      <div id="yardStats"></div>
+    </div>
+    <div id="yardZoom">
+      <button id="yardMinus" aria-label="缩小"><i data-symbol="minus"></i></button>
+      <span id="yardPercent"></span>
+      <button id="yardPlus" aria-label="放大"><i data-symbol="plus"></i></button>
+      <button id="yardFit" title="全图" aria-label="全图"><i data-symbol="fit"></i></button>
+    </div>
+    <div id="yardInfo">
+      <div id="tripInfo"><span id="trackCue"></span><b id="tripName"></b><span id="tripStats"></span></div>
+      <p id="yardNote"></p>
+    </div>
+    <div class="foot"><span id="yardHint"></span><span id="yardScale"></span></div>
+  </div>
+</main>
+<div id="notice" role="status" hidden></div>
+<script>/* SCRIPT */</script>
+</body></html>

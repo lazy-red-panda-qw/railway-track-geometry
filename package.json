@@ -1,0 +1,34 @@
+{
+  "name": "railway-track-geometry",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "description": "Parametric 2D turnout and crossing geometry in metres",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "README.zh-CN.md",
+    "docs",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p demo/tsconfig.json && node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/editor.mjs && node test/history.mjs && node test/experience.mjs && node test/vector.mjs && node test/tandem.mjs && node test/clearance.mjs && node test/pixels.mjs",
+    "check": "pnpm run build && pnpm test && pnpm run test:browser"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@11.22.0"
+}
